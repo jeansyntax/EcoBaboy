@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class HealthReport extends Model
+{
+    protected $fillable = ['user_id', 'pen_id', 'reported_on', 'barangay', 'symptoms', 'pigs_affected', 'pigs_dead', 'severity', 'status', 'notes'];
+
+    protected $casts = ['symptoms' => 'array', 'reported_on' => 'date'];
+
+    public const SYMPTOMS = [
+        'fever' => 'High fever or shivering',
+        'not_eating' => 'Not eating',
+        'red_skin' => 'Red or purple skin patches',
+        'bleeding' => 'Bleeding from nose or anus',
+        'diarrhea' => 'Diarrhea or vomiting',
+        'cough' => 'Coughing or hard breathing',
+        'weak' => 'Weak, cannot stand',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function pen()
+    {
+        return $this->belongsTo(Pen::class);
+    }
+
+    # simple triage rules, not a diagnosis
+    public static function severityFor(array $symptoms, int $dead): string
+    {
+        $red = array_intersect($symptoms, ['red_skin', 'bleeding']);
+        if ($dead > 0 || $red || (in_array('fever', $symptoms) && in_array('not_eating', $symptoms))) {
+            return 'urgent';
+        }
+        return count($symptoms) >= 2 ? 'watch' : 'low';
+    }
+}
