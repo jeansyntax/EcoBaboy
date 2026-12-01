@@ -6,7 +6,6 @@ use App\Models\BeddingLog;
 use App\Models\HealthReport;
 use App\Models\Pen;
 use App\Models\PigBatch;
-use App\Models\SpaceStandard;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -14,17 +13,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        # starting values only, edit them in Admin > Space standards
-        $rows = [
-            ['weaner', 'Weaner', '10-25 kg', 0.40],
-            ['grower', 'Grower', '25-60 kg', 0.80],
-            ['finisher', 'Finisher', '60-100 kg', 1.20],
-            ['sow', 'Sow', '150+ kg', 2.50],
-        ];
-        foreach ($rows as [$stage, $label, $range, $space]) {
-            SpaceStandard::updateOrCreate(['stage' => $stage], ['label' => $label, 'weight_range' => $range, 'space_per_pig' => $space]);
-        }
+        $this->call(SpaceStandardsSeeder::class);
 
+        # demo accounts (password: password) are for local testing only, never run this seeder on a public site
         User::updateOrCreate(['email' => 'admin@bwa.test'], [
             'name' => 'LGU Admin', 'password' => 'password', 'role' => 'admin', 'barangay' => 'Municipal Office',
         ]);

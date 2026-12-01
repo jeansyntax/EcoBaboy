@@ -36,6 +36,9 @@ If your MySQL root user has a password, set it in `.env` (`DB_PASSWORD`).
 - Logo: `public/images/ecobaboy-logo.png` (transparent PNG), plus `favicon.png` and `apple-touch-icon.png`.
 - Layouts: `resources/views/layouts/app.blade.php` (signed-in app) and `layouts/public.blade.php` (welcome, login, register).
 
+## Hosting
+See `DEPLOY-WASMER.md` for deploying on Wasmer Edge.
+
 ## Notes
 - Space-per-pig values are starting defaults. Replace them in Admin > Space standards with figures from the BAI or your vet.
 - Health severity is a rule-based triage, not a diagnosis.
