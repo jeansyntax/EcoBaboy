@@ -3,7 +3,7 @@
 @section('content')
 <div class="top">
   <div><h1>Pens</h1><p class="sub">Each pen is checked against the space its pigs need.</p></div>
-  <a class="btn" href="{{ route('pens.create') }}">+ New pen</a>
+  <a class="btn" href="{{ route('pens.create') }}">@include('partials.icon', ['n' => 'plus'])New pen</a>
 </div>
 <div class="card tw"><table>
   <tr><th>Pen</th><th>Size</th><th>Stage</th><th>Pigs / room for</th><th>Fit</th><th>Bedding</th><th></th></tr>
@@ -22,7 +22,7 @@
       </td>
     </tr>
   @empty
-    <tr><td colspan="7" class="muted">No pens yet.</td></tr>
+    <tr><td colspan="7" class="muted" style="text-align:center;padding:30px">No pens yet.</td></tr>
   @endforelse
 </table></div>
 @endsection

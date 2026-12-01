@@ -1,20 +1,44 @@
-@extends('layouts.app')
+@extends('layouts.public')
 @section('title', 'Log in')
 @section('content')
-<div class="auth">
-  <div class="brand">🐖 BWA Farm</div>
-  <p class="sub" style="text-align:center;margin-bottom:16px">Babuyang Walang Amoy farm manager</p>
-  <div class="card">
-    <h2>Log in</h2>
-    @if($errors->any())<div class="flash err">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
-    <form method="POST" action="{{ route('login') }}" class="form" style="grid-template-columns:1fr">
-      @csrf
-      <div><label>Email</label><input type="email" name="email" value="{{ old('email') }}" required autofocus></div>
-      <div><label>Password</label><input type="password" name="password" required></div>
-      <label class="chk"><input type="checkbox" name="remember" value="1"> Remember me</label>
-      <button class="btn" type="submit">Log in</button>
-    </form>
-    <p class="muted" style="margin:14px 0 0">No account? <a href="{{ route('register') }}">Register as a farmer</a></p>
-  </div>
+<div class="authwrap">
+  <aside class="authside">
+    <a href="{{ route('welcome') }}" class="brand">
+      <img src="{{ asset('images/ecobaboy-logo.png') }}" alt="ECO BABOY logo" style="filter:brightness(0) invert(1)">
+      <span class="wm">ECO BABOY<small>Farm manager</small></span>
+    </a>
+    <div>
+      <h2>Welcome back to cleaner, smarter hog farming.</h2>
+      <p>Pick up where you left off: check your pens, bedding and health reports in one place.</p>
+      <ul class="ticks">
+        <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Pen space checked against pig needs</li>
+        <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Bedding reminders before odor builds</li>
+        <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Early health reporting with simple triage</li>
+      </ul>
+    </div>
+    <small class="copy">&copy; {{ date('Y') }} ECO BABOY</small>
+  </aside>
+
+  <main class="authmain">
+    <div class="authbox">
+      <a href="{{ route('welcome') }}" class="brand mbrand">
+        <img src="{{ asset('images/ecobaboy-logo.png') }}" alt="ECO BABOY logo">
+        <span class="wm">ECO BABOY<small>Farm manager</small></span>
+      </a>
+      <h1>Log in</h1>
+      <p class="sub">Enter your details to access your farm dashboard.</p>
+
+      @if($errors->any())<div class="flash err"><div>@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div></div>@endif
+
+      <form method="POST" action="{{ route('login') }}" class="form" style="grid-template-columns:1fr">
+        @csrf
+        <div><label for="email">Email</label><input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="you@example.com" required autofocus></div>
+        <div><label for="password">Password</label><input id="password" type="password" name="password" placeholder="Enter your password" required></div>
+        <label class="chk"><input type="checkbox" name="remember" value="1"> Remember me</label>
+        <button class="btn block lg" type="submit">Log in</button>
+      </form>
+      <p class="foot">No account yet? <a href="{{ route('register') }}">Register as a farmer</a></p>
+    </div>
+  </main>
 </div>
 @endsection

@@ -3,7 +3,7 @@
 @section('content')
 <div class="top">
   <div><h1>Bedding log</h1><p class="sub">Deep bedding only works when it stays dry and gets turned. Log it here.</p></div>
-  <a class="btn" href="{{ route('bedding.create') }}">+ New log</a>
+  <a class="btn" href="{{ route('bedding.create') }}">@include('partials.icon', ['n' => 'plus'])New log</a>
 </div>
 <form method="GET" class="bar">
   <div style="min-width:200px"><label>Filter by pen</label>
@@ -25,7 +25,7 @@
       <td><form method="POST" action="{{ route('bedding.destroy', $l) }}" onsubmit="return confirm('Delete this log?')">@csrf @method('DELETE')<button class="btn sm red">Delete</button></form></td>
     </tr>
   @empty
-    <tr><td colspan="8" class="muted">No bedding logs yet.</td></tr>
+    <tr><td colspan="8" class="muted" style="text-align:center;padding:30px">No bedding logs yet.</td></tr>
   @endforelse
 </table></div>
 @endsection

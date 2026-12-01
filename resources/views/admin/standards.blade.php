@@ -17,7 +17,7 @@
         </tr>
       @endforeach
     </table>
-    <p><button class="btn" type="submit">Save</button></p>
+    <p style="margin-top:18px"><button class="btn" type="submit">Save changes</button></p>
   </form>
 </div>
 @endsection

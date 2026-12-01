@@ -10,7 +10,7 @@
   </div>
 </div>
 
-@if($alert)<div class="alert">{{ $alert }}</div>@endif
+@if($alert)<div class="alert">@include('partials.icon', ['n' => 'alert'])<div>{{ $alert }}</div></div>@endif
 
 <div class="card">
   <div class="bar">
@@ -26,17 +26,17 @@
 
 <div class="grid g2">
   <div class="card">
-    <h2>Pig batches in this pen</h2>
+    <div class="card-head"><h2>Pig batches in this pen</h2></div>
     @forelse($pen->batches->where('status', 'active') as $b)
-      <div style="padding:6px 0;border-bottom:1px solid #eee9dc"><b>{{ $b->batch_name }}</b>: {{ $b->head_count }} pigs{{ $b->avg_weight_kg ? ', avg ' . ($b->avg_weight_kg + 0) . ' kg' : '' }}</div>
+      <div class="row-item"><div><b>{{ $b->batch_name }}</b><br><small>{{ ucfirst($b->stage) }}{{ $b->avg_weight_kg ? ', avg ' . ($b->avg_weight_kg + 0) . ' kg' : '' }}</small></div><span class="badge b-comfortable">{{ $b->head_count }} pigs</span></div>
     @empty
       <p class="muted">No pigs assigned. <a href="{{ route('pigs.create') }}">Add a batch</a>.</p>
     @endforelse
   </div>
   <div class="card">
-    <h2>Recent bedding logs</h2>
+    <div class="card-head"><h2>Recent bedding logs</h2></div>
     @forelse($logs as $l)
-      <div style="padding:6px 0;border-bottom:1px solid #eee9dc">{{ $l->logged_at->format('M d') }}: {{ $l->depth_cm }} cm, {{ $l->moisture }}, {{ $l->action }}</div>
+      <div class="row-item"><div><b>{{ $l->logged_at->format('M d, Y') }}</b><br><small>{{ $l->depth_cm }} cm deep, {{ $l->moisture }} &middot; {{ ucfirst($l->action) }}</small></div><span class="badge {{ $l->moisture === 'wet' ? 'b-overcrowded' : 'b-comfortable' }}">{{ $l->moisture }}</span></div>
     @empty
       <p class="muted">No bedding logs yet.</p>
     @endforelse

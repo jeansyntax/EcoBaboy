@@ -10,7 +10,7 @@ use App\Http\Controllers\PigBatchController;
 use App\Http\Controllers\SimulatorController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route(auth()->check() ? 'dashboard' : 'login'));
+Route::view('/', 'welcome')->name('welcome');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

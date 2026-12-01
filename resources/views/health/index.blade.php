@@ -3,7 +3,7 @@
 @section('content')
 <div class="top">
   <div><h1>Health reports</h1><p class="sub">Report sick or dead pigs early. The municipal office sees urgent cases.</p></div>
-  <a class="btn" href="{{ route('health.create') }}">+ Report</a>
+  <a class="btn" href="{{ route('health.create') }}">@include('partials.icon', ['n' => 'plus'])Report</a>
 </div>
 <div class="card tw"><table>
   <tr><th>Date</th><th>Pen</th><th>Barangay</th><th>Signs</th><th>Affected</th><th>Dead</th><th>Severity</th><th>Status</th></tr>
@@ -19,7 +19,7 @@
       <td><span class="badge b-{{ $r->status }}">{{ $r->status }}</span></td>
     </tr>
   @empty
-    <tr><td colspan="8" class="muted">No reports yet.</td></tr>
+    <tr><td colspan="8" class="muted" style="text-align:center;padding:30px">No reports yet.</td></tr>
   @endforelse
 </table></div>
 @endsection
