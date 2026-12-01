@@ -1,55 +1,104 @@
 @extends('layouts.app')
 @section('title', 'Dashboard')
 @section('content')
-<div class="top">
-  <div><h1>Dashboard</h1><p class="sub">{{ auth()->user()->farm_name ?: 'Your farm' }} overview</p></div>
-  <div><a class="btn" href="{{ route('pens.create') }}">+ New pen</a></div>
+@php
+  $first = explode(' ', trim(auth()->user()->name))[0];
+  $attention = count($alerts) + $stats['open_reports'];
+  $palette = ['#4d6b3c', '#8aa874', '#b9a15c', '#2d6e8c', '#b3c8a2'];
+  $total = max($byStage->sum(), 1);
+  $acc = 0; $stops = [];
+  foreach ($byStage->values() as $k => $n) {
+      $from = round($acc / $total * 100, 2); $acc += $n; $to = round($acc / $total * 100, 2);
+      $stops[] = $palette[$k % count($palette)] . " {$from}% {$to}%";
+  }
+@endphp
+
+<section class="banner">
+  <div>
+    <h1>Welcome back, {{ $first }}</h1>
+    <p>
+      {{ auth()->user()->farm_name ?: 'Your farm' }}:
+      {{ $stats['pens'] }} {{ \Illuminate\Support\Str::plural('pen', $stats['pens']) }},
+      {{ $stats['pigs'] }} active {{ \Illuminate\Support\Str::plural('pig', $stats['pigs']) }}.
+      {{ $attention > 0 ? "$attention " . \Illuminate\Support\Str::plural('item', $attention) . ' need your attention today.' : 'Everything looks good right now.' }}
+    </p>
+  </div>
+  <div class="acts">
+    <a class="btn light" href="{{ route('pens.create') }}">@include('partials.icon', ['n' => 'plus'])New pen</a>
+    <a class="btn outline-light" href="{{ route('bedding.create') }}">Log bedding</a>
+    <a class="btn outline-light" href="{{ route('health.create') }}">Report health</a>
+  </div>
+</section>
+
+<div class="grid g4">
+  <div class="card kpi"><div class="ic">@include('partials.icon', ['n' => 'pens'])</div><div><b>{{ $stats['pens'] }}</b><span>Pens</span></div></div>
+  <div class="card kpi"><div class="ic">@include('partials.icon', ['n' => 'pigs'])</div><div><b>{{ $stats['pigs'] }}</b><span>Active pigs</span></div></div>
+  <div class="card kpi {{ $stats['overcrowded'] ? 'bad' : '' }}"><div class="ic">@include('partials.icon', ['n' => 'ruler'])</div><div><b>{{ $stats['overcrowded'] }}</b><span>Overcrowded pens</span></div></div>
+  <div class="card kpi {{ $stats['open_reports'] ? 'warn' : '' }}"><div class="ic">@include('partials.icon', ['n' => 'health'])</div><div><b>{{ $stats['open_reports'] }}</b><span>Open health reports</span></div></div>
 </div>
 
-<div class="grid g4" style="margin-bottom:16px">
-  <div class="card stat" style="margin:0"><b>{{ $stats['pens'] }}</b><span>Pens</span></div>
-  <div class="card stat" style="margin:0"><b>{{ $stats['pigs'] }}</b><span>Active pigs</span></div>
-  <div class="card stat" style="margin:0"><b style="color:{{ $stats['overcrowded'] ? 'var(--bad)' : 'inherit' }}">{{ $stats['overcrowded'] }}</b><span>Overcrowded pens</span></div>
-  <div class="card stat" style="margin:0"><b>{{ $stats['open_reports'] }}</b><span>Open health reports</span></div>
-</div>
-
-<div class="grid g2">
+<div class="grid g21">
   <div class="card">
-    <h2>Needs attention</h2>
+    <div class="card-head">
+      <div><h2>Pen occupancy</h2><p class="sub">Pigs compared with recommended room. Farm-wide use: {{ $stats['utilization'] }}%.</p></div>
+      <a class="link" href="{{ route('pens.index') }}">All pens @include('partials.icon', ['n' => 'arrow'])</a>
+    </div>
+    @forelse($occupancy as $o)
+      <div class="occ">
+        <div class="nm"><a href="{{ route('pens.show', $o['pen']) }}">{{ $o['pen']->name }}</a><small>{{ ucfirst($o['pen']->stage) }} &middot; {{ $o['pen']->area }} m²</small></div>
+        <div class="meter {{ $o['pen']->fit_status }}"><i style="width:{{ $o['pct'] }}%"></i></div>
+        <div class="ct"><b>{{ $o['count'] }}</b> / {{ $o['capacity'] }}</div>
+      </div>
+    @empty
+      <div class="empty"><div class="ic">@include('partials.icon', ['n' => 'pens'])</div>No pens yet.<br><a href="{{ route('pens.create') }}">Add your first pen</a></div>
+    @endforelse
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h2>Needs attention</h2><p class="sub">Crowding and bedding alerts</p></div></div>
     @forelse($alerts as $a)
-      <div class="alert {{ str_contains($a['text'], 'Overcrowded') ? 'bad' : '' }}">
-        <div><b>{{ $a['pen']->name }}</b>: {{ $a['text'] }}</div>
-        <a style="margin-left:auto" href="{{ route('pens.show', $a['pen']) }}">Open</a>
+      <div class="alert {{ $a['level'] === 'bad' ? 'bad' : '' }}">
+        @include('partials.icon', ['n' => 'alert'])
+        <div><b>{{ $a['pen']->name }}</b><br><span style="font-size:12.5px">{{ $a['text'] }}</span></div>
+        <a class="go" href="{{ route('pens.show', $a['pen']) }}">Open</a>
       </div>
     @empty
-      <p class="muted">All pens look fine right now.</p>
-    @endforelse
-  </div>
-
-  <div class="card">
-    <h2>Your pens</h2>
-    @forelse($pens as $pen)
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee9dc">
-        <div><a href="{{ route('pens.show', $pen) }}"><b>{{ $pen->name }}</b></a><br>
-          <span class="muted" style="font-size:12px">{{ $pen->pig_count }} pigs, room for {{ $pen->capacity }}</span></div>
-        <span class="badge b-{{ $pen->fit_status }}">{{ $pen->fit_status }}</span>
-      </div>
-    @empty
-      <p class="muted">No pens yet. <a href="{{ route('pens.create') }}">Add your first pen</a>.</p>
+      <div class="empty"><div class="ic">@include('partials.icon', ['n' => 'check'])</div>All pens look fine right now.</div>
     @endforelse
   </div>
 </div>
 
-<div class="card">
-  <div style="display:flex;justify-content:space-between"><h2>Recent health reports</h2><a href="{{ route('health.create') }}">+ Report</a></div>
-  <div class="tw"><table>
-    <tr><th>Date</th><th>Barangay</th><th>Affected</th><th>Severity</th><th>Status</th></tr>
-    @forelse($reports as $r)
-      <tr><td>{{ $r->reported_on->format('M d, Y') }}</td><td>{{ $r->barangay }}</td><td>{{ $r->pigs_affected }}</td>
-        <td><span class="badge b-{{ $r->severity }}">{{ $r->severity }}</span></td><td><span class="badge b-{{ $r->status }}">{{ $r->status }}</span></td></tr>
-    @empty
-      <tr><td colspan="5" class="muted">No reports yet.</td></tr>
-    @endforelse
-  </table></div>
+<div class="grid g12">
+  <div class="card">
+    <div class="card-head"><div><h2>Pigs by stage</h2><p class="sub">Active pigs only</p></div></div>
+    @if($byStage->isNotEmpty())
+      <div class="donut-wrap">
+        <div class="donut" style="background:conic-gradient({{ implode(',', $stops) }})"><div class="c"><b>{{ $stats['pigs'] }}</b><span>pigs</span></div></div>
+        <div class="legend">
+          @foreach($byStage as $stage => $n)
+            <div><i style="background:{{ $palette[$loop->index % count($palette)] }}"></i>{{ ucfirst($stage) }}<b>{{ $n }}</b></div>
+          @endforeach
+        </div>
+      </div>
+    @else
+      <div class="empty"><div class="ic">@include('partials.icon', ['n' => 'pigs'])</div>No active pigs yet.<br><a href="{{ route('pigs.create') }}">Add a pig batch</a></div>
+    @endif
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2>Recent health reports</h2><p class="sub">Your latest five</p></div>
+      <a class="btn sm" href="{{ route('health.create') }}">@include('partials.icon', ['n' => 'plus'])Report</a>
+    </div>
+    <div class="tw"><table>
+      <tr><th>Date</th><th>Barangay</th><th>Affected</th><th>Severity</th><th>Status</th></tr>
+      @forelse($reports as $r)
+        <tr><td>{{ $r->reported_on->format('M d, Y') }}</td><td>{{ $r->barangay }}</td><td>{{ $r->pigs_affected }}</td>
+          <td><span class="badge b-{{ $r->severity }}">{{ $r->severity }}</span></td><td><span class="badge b-{{ $r->status }}">{{ $r->status }}</span></td></tr>
+      @empty
+        <tr><td colspan="5" class="muted" style="text-align:center;padding:26px">No reports yet.</td></tr>
+      @endforelse
+    </table></div>
+  </div>
 </div>
 @endsection

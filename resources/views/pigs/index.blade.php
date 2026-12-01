@@ -3,7 +3,7 @@
 @section('content')
 <div class="top">
   <div><h1>Pig batches</h1><p class="sub">Groups of pigs raised together. Active batches count toward pen capacity.</p></div>
-  <a class="btn" href="{{ route('pigs.create') }}">+ New batch</a>
+  <a class="btn" href="{{ route('pigs.create') }}">@include('partials.icon', ['n' => 'plus'])New batch</a>
 </div>
 <div class="card tw"><table>
   <tr><th>Batch</th><th>Pen</th><th>Stage</th><th>Pigs</th><th>Avg kg</th><th>Date in</th><th>Status</th><th></th></tr>
@@ -22,7 +22,7 @@
       </td>
     </tr>
   @empty
-    <tr><td colspan="8" class="muted">No batches yet.</td></tr>
+    <tr><td colspan="8" class="muted" style="text-align:center;padding:30px">No batches yet.</td></tr>
   @endforelse
 </table></div>
 @endsection

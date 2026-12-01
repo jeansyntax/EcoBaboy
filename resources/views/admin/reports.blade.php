@@ -24,7 +24,7 @@
       <td>@if($r->status === 'open')<form method="POST" action="{{ route('admin.resolve', $r) }}">@csrf<button class="btn sm">Mark resolved</button></form>@endif</td>
     </tr>
   @empty
-    <tr><td colspan="8" class="muted">No reports found.</td></tr>
+    <tr><td colspan="8" class="muted" style="text-align:center;padding:30px">No reports found.</td></tr>
   @endforelse
 </table></div>
 @endsection
