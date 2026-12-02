@@ -28,6 +28,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('pigs', PigBatchController::class)->except('show');
     Route::resource('bedding', BeddingLogController::class)->only(['index', 'create', 'store', 'destroy']);
     Route::resource('health', HealthReportController::class)->only(['index', 'create', 'store']);
+    Route::get('/asf-map', [\App\Http\Controllers\AsfMapController::class, 'index'])->name('asf.map');
+    Route::get('/asf-map/data', [\App\Http\Controllers\AsfMapController::class, 'data'])->name('asf.data');
 });
 
 
@@ -38,6 +40,8 @@ Route::middleware(['auth', \App\Http\Middleware\AdminOnly::class])
     Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::get('/reports', [AdminController::class, 'reports'])->name('reports');
     Route::post('/reports/{report}/resolve', [AdminController::class, 'resolve'])->name('resolve');
+    Route::post('/reports/{report}/asf', [AdminController::class, 'setAsf'])->name('asf.set');
+    Route::post('/asf-settings', [AdminController::class, 'saveAsfSettings'])->name('asf.save');
     Route::get('/standards', [AdminController::class, 'standards'])->name('standards');
     Route::post('/standards', [AdminController::class, 'saveStandards'])->name('standards.save');
 });

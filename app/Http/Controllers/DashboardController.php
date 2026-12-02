@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HealthReport;
+
 class DashboardController extends Controller
 {
     public function index()
@@ -52,6 +54,13 @@ class DashboardController extends Controller
 
         $reports = $user->healthReports()->latest()->take(5)->get();
 
-        return view('dashboard', compact('pens', 'stats', 'alerts', 'reports', 'occupancy', 'byStage'));
+        // open ASF cases from other farms in the same barangay
+        $asfNearby = filled($user->barangay)
+            ? HealthReport::whereIn('asf_status', ['confirmed', 'suspected'])->where('status', 'open')
+                ->where('user_id', '!=', $user->id)
+                ->whereRaw('lower(trim(barangay)) = ?', [mb_strtolower(trim($user->barangay))])->count()
+            : 0;
+
+        return view('dashboard', compact('pens', 'stats', 'alerts', 'reports', 'occupancy', 'byStage', 'asfNearby'));
     }
 }
