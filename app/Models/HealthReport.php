@@ -6,9 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class HealthReport extends Model
 {
-    protected $fillable = ['user_id', 'pen_id', 'reported_on', 'barangay', 'symptoms', 'pigs_affected', 'pigs_dead', 'severity', 'status', 'notes'];
+    protected $fillable = ['user_id', 'pen_id', 'reported_on', 'barangay', 'latitude', 'longitude', 'symptoms', 'pigs_affected', 'pigs_dead', 'severity', 'status', 'asf_status', 'notes'];
 
-    protected $casts = ['symptoms' => 'array', 'reported_on' => 'date'];
+    protected $casts = ['symptoms' => 'array', 'reported_on' => 'date', 'latitude' => 'float', 'longitude' => 'float'];
+
+    public const ASF_STATUSES = [
+        'suspected' => 'Suspected',
+        'confirmed' => 'Confirmed',
+        'ruled_out' => 'Ruled out',
+    ];
 
     public const SYMPTOMS = [
         'fever' => 'High fever or shivering',
@@ -19,6 +25,11 @@ class HealthReport extends Model
         'cough' => 'Coughing or hard breathing',
         'weak' => 'Weak, cannot stand',
     ];
+
+    public function asfLabel(): ?string
+    {
+        return self::ASF_STATUSES[$this->asf_status] ?? null;
+    }
 
     public function user()
     {

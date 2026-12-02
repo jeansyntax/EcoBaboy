@@ -8,6 +8,7 @@
   <div class="card kpi"><div class="ic">@include('partials.icon', ['n' => 'pigs'])</div><div><b>{{ $stats['pigs'] }}</b><span>Active pigs</span></div></div>
   <div class="card kpi {{ $stats['overcrowded'] ? 'bad' : '' }}"><div class="ic">@include('partials.icon', ['n' => 'ruler'])</div><div><b>{{ $stats['overcrowded'] }}</b><span>Overcrowded pens</span></div></div>
   <div class="card kpi {{ $stats['open'] ? 'warn' : '' }}"><div class="ic">@include('partials.icon', ['n' => 'health'])</div><div><b>{{ $stats['open'] }}</b><span>Open reports</span></div></div>
+  <a class="card kpi {{ $stats['asf'] ? 'bad' : '' }}" href="{{ route('asf.map') }}" style="color:inherit"><div class="ic">@include('partials.icon', ['n' => 'map'])</div><div><b>{{ $stats['asf'] }}</b><span>Open ASF cases</span></div></a>
 </div>
 <div class="grid g2">
   <div class="card">

@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
 <meta name="theme-color" content="#4d6b3c">
 <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+@stack('head')
 </head>
 <body>
 @php($u = auth()->user())
@@ -27,6 +28,7 @@
       <a href="{{ route('pigs.index') }}" class="{{ request()->routeIs('pigs.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'pigs'])Pig batches</a>
       <a href="{{ route('bedding.index') }}" class="{{ request()->routeIs('bedding.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'bedding'])Bedding log</a>
       <a href="{{ route('health.index') }}" class="{{ request()->routeIs('health.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'health'])Health reports</a>
+      <a href="{{ route('asf.map') }}" class="{{ request()->routeIs('asf.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'map'])ASF map</a>
       <a href="{{ route('simulator') }}" class="{{ request()->routeIs('simulator') ? 'on' : '' }}">@include('partials.icon', ['n' => 'cube'])3D simulator</a>
 
       @if($u->isAdmin())
