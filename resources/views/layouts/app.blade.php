@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
 <meta name="theme-color" content="#4d6b3c">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ @filemtime(public_path('css/app.css')) }}">
 @stack('head')
 </head>
 <body>

@@ -72,6 +72,6 @@
 <script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
 <script src="{{ asset('vendor/leaflet/leaflet-heat.js') }}"></script>
 <script>window.ASF_CFG = { dataUrl: @json(route('asf.data')) };</script>
-<script src="{{ asset('js/asf-map.js') }}"></script>
+<script src="{{ asset('js/asf-map.js') }}?v={{ @filemtime(public_path('js/asf-map.js')) }}"></script>
 @endpush
 @endsection

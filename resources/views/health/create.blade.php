@@ -41,6 +41,6 @@
 </div>
 @push('scripts')
 <script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
-<script src="{{ asset('js/asf-pin.js') }}"></script>
+<script src="{{ asset('js/asf-pin.js') }}?v={{ @filemtime(public_path('js/asf-pin.js')) }}"></script>
 @endpush
 @endsection

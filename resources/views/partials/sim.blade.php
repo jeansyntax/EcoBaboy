@@ -11,6 +11,6 @@
 </div>
 @push('scripts')
 <script src="{{ asset('vendor/three.min.js') }}"></script>
-<script src="{{ asset('js/pen-sim.js') }}"></script>
-<script src="{{ asset('js/sim-ui.js') }}"></script>
+<script src="{{ asset('js/pen-sim.js') }}?v={{ @filemtime(public_path('js/pen-sim.js')) }}"></script>
+<script src="{{ asset('js/sim-ui.js') }}?v={{ @filemtime(public_path('js/sim-ui.js')) }}"></script>
 @endpush
