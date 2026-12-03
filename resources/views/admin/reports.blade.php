@@ -22,16 +22,7 @@
       <td>{{ $r->pigs_dead }}</td>
       <td><span class="badge b-{{ $r->severity }}">{{ $r->severity }}</span></td>
       <td><span class="badge b-{{ $r->status }}">{{ $r->status }}</span></td>
-      <td>
-        @if($r->asf_status)
-          <form method="POST" action="{{ route('admin.asf.set', $r) }}" style="display:flex;gap:6px;align-items:center">@csrf
-            <select name="asf_status" aria-label="ASF status" style="padding:5px 8px;width:auto">
-              @foreach(\App\Models\HealthReport::ASF_STATUSES as $k => $label)<option value="{{ $k }}" @selected($r->asf_status === $k)>{{ $label }}</option>@endforeach
-            </select>
-            <button class="btn sm ghost">Save</button>
-          </form>
-        @else <span class="muted">-</span> @endif
-      </td>
+      <td>@if($r->asf_status)<span class="badge b-{{ $r->asf_status }}">{{ strtolower($r->stageLabel() ?? $r->asfLabel()) }}</span> <a class="btn sm ghost" href="{{ route('admin.asf.case', $r) }}">Manage</a>@else <span class="muted">-</span> @endif</td>
       <td>@if($r->status === 'open')<form method="POST" action="{{ route('admin.resolve', $r) }}">@csrf<button class="btn sm">Mark resolved</button></form>@endif</td>
     </tr>
   @empty

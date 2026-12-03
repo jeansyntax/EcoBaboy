@@ -35,12 +35,12 @@
   function km(n) { return (Math.round(n * 10) / 10) + ' km'; }
 
   function popup(p) {
-    var h = '<b>' + esc(p.label) + ' ASF</b><br>' + esc(p.barangay) + '<br>' +
-      '<span style="color:#68755f">' + esc(p.date) + '</span><br>' +
+    var h = '<b style="font-size:14px">' + esc(p.code) + (p.mine ? ' (your farm)' : '') + '</b><br>' +
+      '<b>' + esc(p.label) + ' ASF</b>' + (p.stage ? ' &middot; ' + esc(p.stage) : '') + '<br>' +
+      esc(p.barangay) + '<br><span style="color:#68755f">Reported ' + esc(p.date) + '</span><br>' +
       esc(p.pigs_affected) + ' pigs affected, ' + esc(p.pigs_dead) + ' dead';
-    if (p.farm) h += '<br>Farm: ' + esc(p.farm) + (p.mine ? ' (yours)' : '');
-    else h += '<br><span style="color:#68755f">Approximate location, farm hidden</span>';
-    if (p.closed) h += '<br><span style="color:#68755f">Report resolved</span>';
+    if (p.approx) h += '<br><span style="color:#68755f">Approximate location</span>';
+    if (p.closed) h += '<br><span style="color:#68755f">Case closed</span>';
     return h;
   }
 

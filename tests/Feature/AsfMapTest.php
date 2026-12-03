@@ -87,7 +87,8 @@ class AsfMapTest extends TestCase
 
         $f = $this->actingAs($other)->getJson('/asf-map/data')->assertOk()->json('features.0');
         $this->assertTrue($f['properties']['approx']);
-        $this->assertNull($f['properties']['farm']);
+        $this->assertSame($owner->farm_code, $f['properties']['code']);
+        $this->assertArrayNotHasKey('farm', $f['properties']);
         $this->assertEquals([121.65, 14.12], $f['geometry']['coordinates']);
     }
 
@@ -99,7 +100,8 @@ class AsfMapTest extends TestCase
         foreach ([$owner, $this->admin()] as $viewer) {
             $f = $this->actingAs($viewer)->getJson('/asf-map/data')->json('features.0');
             $this->assertFalse($f['properties']['approx']);
-            $this->assertSame('Secret Farm', $f['properties']['farm']);
+            $this->assertSame($owner->farm_code, $f['properties']['code']);
+            $this->assertStringNotContainsString('Secret Farm', json_encode($f));
             $this->assertEquals([121.654321, 14.123456], $f['geometry']['coordinates']);
         }
     }
@@ -137,22 +139,23 @@ class AsfMapTest extends TestCase
     public function test_admin_can_change_asf_status(): void
     {
         $r = $this->report($this->farmer(), ['asf_status' => 'suspected']);
-        $this->actingAs($this->admin())->post(route('admin.asf.set', $r), ['asf_status' => 'confirmed'])->assertRedirect();
+        $this->actingAs($this->admin())->post(route('admin.asf.set', $r), ['stage' => 'confirmed'])->assertRedirect();
         $this->assertSame('confirmed', $r->fresh()->asf_status);
+        $this->assertSame('confirmed', $r->fresh()->asf_stage);
     }
 
     public function test_farmer_cannot_change_asf_status(): void
     {
         $u = $this->farmer();
         $r = $this->report($u, ['asf_status' => 'suspected']);
-        $this->actingAs($u)->post(route('admin.asf.set', $r), ['asf_status' => 'ruled_out'])->assertForbidden();
+        $this->actingAs($u)->post(route('admin.asf.set', $r), ['stage' => 'ruled_out'])->assertForbidden();
         $this->assertSame('suspected', $r->fresh()->asf_status);
     }
 
     public function test_unflagged_report_cannot_be_given_asf_status(): void
     {
         $r = $this->report($this->farmer(), ['asf_status' => null]);
-        $this->actingAs($this->admin())->post(route('admin.asf.set', $r), ['asf_status' => 'confirmed'])->assertStatus(422);
+        $this->actingAs($this->admin())->post(route('admin.asf.set', $r), ['stage' => 'confirmed'])->assertStatus(422);
     }
 
     public function test_admin_saves_valid_settings_and_rejects_bad_ones(): void

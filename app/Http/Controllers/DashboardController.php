@@ -58,6 +58,11 @@ class DashboardController extends Controller
                 ->whereRaw('lower(trim(barangay)) = ?', [mb_strtolower(trim($user->barangay))])->count()
             : 0;
 
-        return view('dashboard', compact('pens', 'stats', 'alerts', 'reports', 'occupancy', 'byStage', 'asfNearby'));
+        $overdueTasks = $user->hasMany(\App\Models\HealthTask::class)->whereNull('done_on')->whereDate('due_on', '<', now())->count();
+        $bio = $user->hasMany(\App\Models\BiosecurityCheck::class)->where('week_of', \App\Models\BiosecurityCheck::weekStart()->toDateString())->first();
+        $unreadAlerts = $user->farmAlerts()->whereNull('read_at')->latest()->take(3)->get();
+        $needLocation = ! $user->isAdmin() && ! $user->hasLocation();
+
+        return view('dashboard', compact('pens', 'stats', 'alerts', 'reports', 'occupancy', 'byStage', 'asfNearby', 'overdueTasks', 'bio', 'unreadAlerts', 'needLocation'));
     }
 }

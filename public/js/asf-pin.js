@@ -1,8 +1,10 @@
 /* ECO BABOY: farm pin picker on the health report form (shown only when ASF is suspected). */
 (function () {
   var chk = document.getElementById('asfCheck'), box = document.getElementById('asfPin');
-  if (!chk || !box || !window.L) return;
-  var el = document.getElementById('pinMap'), latI = document.getElementById('lat'), lngI = document.getElementById('lng');
+  var el = document.getElementById('pinMap');
+  if (!el || !window.L) return;
+  var standalone = !chk;
+  var latI = document.getElementById('lat'), lngI = document.getElementById('lng');
   var status = document.getElementById('pinStatus'), locBtn = document.getElementById('useLoc');
   var map = null, marker = null;
   L.Icon.Default.imagePath = el.getAttribute('data-img');
@@ -32,6 +34,7 @@
   }
 
   function sync() {
+    if (standalone) { init(); return; }
     var on = chk.checked;
     box.style.display = on ? 'block' : 'none';
     latI.disabled = lngI.disabled = !on;   // disabled fields are not submitted
@@ -48,6 +51,6 @@
     );
   });
 
-  chk.addEventListener('change', sync);
+  if (chk) chk.addEventListener('change', sync);
   sync();
 })();

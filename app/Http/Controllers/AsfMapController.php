@@ -32,7 +32,7 @@ class AsfMapController extends Controller
         $status = in_array($r->input('status'), ['confirmed', 'suspected', 'ruled_out'], true) ? $r->input('status') : null;
         $showClosed = $r->boolean('closed');
 
-        $reports = HealthReport::with('user:id,name,farm_name')
+        $reports = HealthReport::with('user:id,farm_code')
             ->whereNotNull('asf_status')->whereNotNull('latitude')->whereNotNull('longitude')
             ->whereYear('reported_on', $year)
             ->when($month, fn ($q) => $q->whereMonth('reported_on', $month))
@@ -60,7 +60,8 @@ class AsfMapController extends Controller
                     'closed' => $c->status !== 'open',
                     'mine' => $mine,
                     'approx' => ! $exact,
-                    'farm' => $exact ? ($c->user->farm_name ?: $c->user->name) : null,
+                    'code' => $c->user->farm_code,
+                    'stage' => $c->stageLabel(),
                 ],
             ];
         })->values();

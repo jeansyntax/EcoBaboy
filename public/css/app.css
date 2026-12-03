@@ -331,3 +331,28 @@ input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--moose-600)}
 .mapmsg.show{display:grid}
 .asfbox{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--moose-50)}
 a.kpi{text-decoration:none}
+
+/* ---------- alerts, biosecurity, records, print ---------- */
+.bell{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--ink2);border:1px solid var(--line);background:#fff}
+.bell:hover{background:var(--moose-50);color:var(--moose-800)}
+.bell b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.b-confirmed,.b-quarantined{background:var(--bad-bg);color:var(--bad)}
+.b-reported,.b-inspected,.b-sample_sent{background:var(--warn-bg);color:var(--warn)}
+.b-sold{background:#eef1ea;color:#56634f}
+.score{font-size:46px;font-weight:700;line-height:1;margin:6px 0 10px;color:var(--moose-800)}
+.score small{font-size:16px;font-weight:500;color:var(--mut)}
+.qlist{display:grid;gap:8px}
+.chk.q{padding:11px 13px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;cursor:pointer;align-items:flex-start}
+.chk.q:hover{background:var(--moose-50)}
+.chk.q input{margin-top:3px}
+.tl{display:flex;gap:12px;padding:0 0 14px 4px;position:relative}
+.tl i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--moose-600);margin-top:5px;position:relative;z-index:1}
+.tl:not(:last-child)::before{content:'';position:absolute;left:9px;top:16px;bottom:-2px;width:2px;background:var(--moose-100)}
+.printonly{display:none}
+@media print{
+  .noprint,.side,.topbar,.scrim{display:none !important}
+  .printonly{display:block;margin-bottom:14px}
+  .stage,.main{margin:0 !important;padding:0 !important}
+  .card{box-shadow:none !important;break-inside:avoid}
+  body{background:#fff}
+}

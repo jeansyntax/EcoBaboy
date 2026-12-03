@@ -58,7 +58,7 @@
       <span><i class="ring" style="background:rgba(177,58,50,.18);border:1.5px solid #b13a32"></i><span id="lgRed">Quarantine radius</span></span>
       <span><i class="ring" style="border:1.5px dashed #c98a1d"></i><span id="lgWatch">Watch radius</span></span>
     </div>
-    <p class="sub" style="font-size:12px;margin-top:10px">Pins with a dashed outline are approximate (within about 1 km) because they belong to another farm. Only administrators see exact farm locations.</p>
+    <p class="sub" style="font-size:12px;margin-top:10px">Pins with a dashed outline are approximate (within about 1 km) because they belong to another farm. Farms are shown by code only, never by name. Only administrators see exact locations.</p>
   </div>
 
   <div class="card">

@@ -54,11 +54,23 @@
   </div>
 
   <div class="card">
-    <div class="card-head"><div><h2>Needs attention</h2><p class="sub">Crowding and ASF alerts</p></div></div>
+    <div class="card-head"><div><h2>Needs attention</h2><p class="sub">Alerts, reminders and crowding</p></div></div>
     @if($asfNearby > 0)
       <div class="alert bad">@include('partials.icon', ['n' => 'alert'])
         <div><b>ASF in your barangay</b><br><span style="font-size:12.5px">{{ $asfNearby }} open ASF {{ \Illuminate\Support\Str::plural('case', $asfNearby) }} reported by other farms. Limit visitors and pig movement.</span></div>
         <a class="go" href="{{ route('asf.map') }}">View map</a></div>
+    @endif
+    @foreach($unreadAlerts as $fa)
+      <div class="alert {{ $fa->type === 'asf_confirmed' ? 'bad' : '' }}">@include('partials.icon', ['n' => 'bell'])<div><b>{{ $fa->title }}</b><br><span style="font-size:12.5px">{{ \Illuminate\Support\Str::limit($fa->body, 110) }}</span></div><a class="go" href="{{ route('alerts') }}">Read</a></div>
+    @endforeach
+    @if($needLocation)
+      <div class="alert">@include('partials.icon', ['n' => 'map'])<div><b>Set your farm location</b><br><span style="font-size:12.5px">So you get warned when ASF is confirmed near you. Stays private.</span></div><a class="go" href="{{ route('farm.location') }}">Set</a></div>
+    @endif
+    @if($overdueTasks > 0)
+      <div class="alert">@include('partials.icon', ['n' => 'calendar'])<div><b>{{ $overdueTasks }} overdue {{ \Illuminate\Support\Str::plural('task', $overdueTasks) }}</b><br><span style="font-size:12.5px">Vaccination or treatment is past its date.</span></div><a class="go" href="{{ route('schedule') }}">Open</a></div>
+    @endif
+    @if(! $bio)
+      <div class="alert">@include('partials.icon', ['n' => 'shield'])<div><b>Weekly biosecurity check</b><br><span style="font-size:12.5px">Not done yet this week. It takes one minute.</span></div><a class="go" href="{{ route('biosecurity') }}">Start</a></div>
     @endif
     @forelse($alerts as $a)
       <div class="alert {{ $a['level'] === 'bad' ? 'bad' : '' }}">
@@ -67,7 +79,9 @@
         <a class="go" href="{{ route('pens.show', $a['pen']) }}">Open</a>
       </div>
     @empty
-      <div class="empty"><div class="ic">@include('partials.icon', ['n' => 'check'])</div>All pens look fine right now.</div>
+      @if($asfNearby == 0 && $unreadAlerts->isEmpty() && ! $needLocation && $overdueTasks == 0 && $bio)
+        <div class="empty"><div class="ic">@include('partials.icon', ['n' => 'check'])</div>Everything looks fine right now.</div>
+      @endif
     @endforelse
   </div>
 </div>

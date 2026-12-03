@@ -46,7 +46,9 @@ class PigBatchController extends Controller
 
     public function store(Request $r)
     {
-        $r->user()->batches()->create($r->validate($this->rules()));
+        $data = $r->validate($this->rules());
+        $data['initial_head_count'] = $data['head_count'];
+        $r->user()->batches()->create($data);
         return redirect()->route('pigs.index')->with('ok', 'Pig batch saved.');
     }
 

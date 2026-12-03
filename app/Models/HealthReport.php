@@ -6,13 +6,24 @@ use Illuminate\Database\Eloquent\Model;
 
 class HealthReport extends Model
 {
-    protected $fillable = ['user_id', 'pen_id', 'reported_on', 'barangay', 'latitude', 'longitude', 'symptoms', 'pigs_affected', 'pigs_dead', 'severity', 'status', 'asf_status', 'notes'];
+    protected $fillable = ['user_id', 'pen_id', 'reported_on', 'barangay', 'latitude', 'longitude', 'symptoms', 'pigs_affected', 'pigs_dead', 'severity', 'status', 'asf_status', 'asf_stage', 'notes'];
 
     protected $casts = ['symptoms' => 'array', 'reported_on' => 'date', 'latitude' => 'float', 'longitude' => 'float'];
 
     public const ASF_STATUSES = [
         'suspected' => 'Suspected',
         'confirmed' => 'Confirmed',
+        'ruled_out' => 'Ruled out',
+    ];
+
+    /** Workflow stages an administrator moves an ASF case through. */
+    public const ASF_STAGES = [
+        'reported' => 'Reported',
+        'inspected' => 'Inspected by technician',
+        'sample_sent' => 'Sample sent to lab',
+        'confirmed' => 'Confirmed',
+        'quarantined' => 'Quarantined',
+        'cleared' => 'Cleared (case closed)',
         'ruled_out' => 'Ruled out',
     ];
 
@@ -29,6 +40,16 @@ class HealthReport extends Model
     public function asfLabel(): ?string
     {
         return self::ASF_STATUSES[$this->asf_status] ?? null;
+    }
+
+    public function stageLabel(): ?string
+    {
+        return self::ASF_STAGES[$this->asf_stage] ?? null;
+    }
+
+    public function events()
+    {
+        return $this->hasMany(AsfCaseEvent::class)->latest('id');
     }
 
     public function user()

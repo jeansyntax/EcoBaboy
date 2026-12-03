@@ -48,7 +48,14 @@ class HealthReportController extends Controller
 
         $data['symptoms'] = $data['symptoms'] ?? [];
         $data['severity'] = HealthReport::severityFor($data['symptoms'], (int) $data['pigs_dead']);
-        $r->user()->healthReports()->create($data);
+        $report = $r->user()->healthReports()->create($data);
+        if ($asf) {
+            \App\Support\AsfCases::open($report);
+            // remember the farm location (private) so alerts can reach this farm too
+            if (! $r->user()->hasLocation()) {
+                $r->user()->update(['latitude' => $data['latitude'], 'longitude' => $data['longitude']]);
+            }
+        }
 
         if ($asf) {
             $msg = 'Report saved and marked as suspected ASF. Separate the sick pigs, stop the movement of pigs, pork and visitors, and contact your municipal agriculture office or the BAI right away.';

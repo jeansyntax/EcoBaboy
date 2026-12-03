@@ -16,7 +16,7 @@
       <td>{{ $r->pigs_affected }}</td>
       <td>{{ $r->pigs_dead }}</td>
       <td><span class="badge b-{{ $r->severity }}">{{ $r->severity }}</span></td>
-      <td><span class="badge b-{{ $r->status }}">{{ $r->status }}</span>@if($r->asf_status) <span class="badge b-{{ $r->asf_status }}">ASF {{ strtolower($r->asfLabel()) }}</span>@endif</td>
+      <td><span class="badge b-{{ $r->status }}">{{ $r->status }}</span>@if($r->asf_status) <span class="badge b-{{ $r->asf_status }}">ASF {{ strtolower($r->stageLabel() ?? $r->asfLabel()) }}</span>@endif</td>
     </tr>
   @empty
     <tr><td colspan="8" class="muted" style="text-align:center;padding:30px">No reports yet.</td></tr>
