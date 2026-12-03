@@ -27,7 +27,7 @@ If your MySQL root user has a password, set it in `.env` (`DB_PASSWORD`).
 - Welcome page, login and registration
 - Auth with two roles (farmer, admin)
 - Dashboard with KPIs, pen occupancy, pigs by stage, alerts and recent health reports
-- Pens, pig batches, bedding log, health reports (with simple triage), admin overview and report list
+- Pens, pig batches, health reports, ASF map (with simple triage), admin overview and report list
 - 3D pen simulator: `/simulator` (any size) and each pen page (uses your real pig count)
 - Poppins font is bundled locally in `public/fonts`, three.js in `public/vendor`, so it works offline
 

@@ -27,9 +27,9 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">@include('partials.icon', ['n' => 'leaf'])Babuyang Walang Amoy</span>
+      <span class="eyebrow">@include('partials.icon', ['n' => 'leaf'])Smart hog farm manager</span>
       <h1>Cleaner, smarter <em>hog farming</em>, all in one place.</h1>
-      <p class="lead">ECO BABOY helps raisers plan pen space, keep bedding fresh and report pig health early, so your farm stays productive, odor-free and neighbor-friendly.</p>
+      <p class="lead">ECO BABOY helps raisers plan pen space, track your pigs, report health problems early and see African swine fever cases on a map, so your farm stays productive and protected.</p>
       <div class="ctas">
         @auth
           <a class="btn lg" href="{{ route('dashboard') }}">Open your dashboard @include('partials.icon', ['n' => 'arrow'])</a>
@@ -48,7 +48,7 @@
     <div class="hero-art" aria-hidden="true">
       <img src="{{ asset('images/ecobaboy-logo.png') }}" alt="">
       <div class="fchip c1"><span class="ic">@include('partials.icon', ['n' => 'pens'])</span><div>Pen space<small>Comfortable</small></div></div>
-      <div class="fchip c2"><span class="ic">@include('partials.icon', ['n' => 'bedding'])</span><div>Bedding<small>Fresh and dry</small></div></div>
+      <div class="fchip c2"><span class="ic">@include('partials.icon', ['n' => 'map'])</span><div>ASF map<small>Stay alert</small></div></div>
       <div class="fchip c3"><span class="ic">@include('partials.icon', ['n' => 'health'])</span><div>Health watch<small>Report early</small></div></div>
     </div>
   </div>
@@ -64,7 +64,7 @@
     <div class="features">
       <div class="feature"><div class="ic">@include('partials.icon', ['n' => 'ruler'])</div><h3>Pen space planning</h3><p>Every pen is checked against the space its pigs need, so you know when it is comfortable, tight or overcrowded.</p></div>
       <div class="feature"><div class="ic">@include('partials.icon', ['n' => 'pigs'])</div><h3>Pig batch tracking</h3><p>Record each batch with its stage, head count and average weight, and keep track of what is active, sold or lost.</p></div>
-      <div class="feature"><div class="ic">@include('partials.icon', ['n' => 'bedding'])</div><h3>Bedding log</h3><p>Log depth, moisture and when bedding was turned or topped up, and get reminders before odor becomes a problem.</p></div>
+      <div class="feature"><div class="ic">@include('partials.icon', ['n' => 'map'])</div><h3>ASF map</h3><p>Report suspected African swine fever with a pin, and see confirmed cases, quarantine circles and risky barangays on a live map.</p></div>
       <div class="feature"><div class="ic">@include('partials.icon', ['n' => 'health'])</div><h3>Health reports</h3><p>Report symptoms in seconds and get a simple triage level, so urgent cases are flagged right away.</p></div>
       <div class="feature"><div class="ic">@include('partials.icon', ['n' => 'cube'])</div><h3>3D pen simulator</h3><p>Try any pen size before you build. Add pigs and see how they would fit and move in the space.</p></div>
       <div class="feature"><div class="ic">@include('partials.icon', ['n' => 'shield'])</div><h3>LGU oversight</h3><p>Administrators see open reports by barangay and can tune the space standards used across the system.</p></div>
@@ -81,8 +81,8 @@
     </div>
     <div class="steps">
       <div class="step"><h3>Set up your pens</h3><p>Add each pen with its size and the stage of pigs it houses. ECO BABOY works out how many pigs fit.</p></div>
-      <div class="step"><h3>Log pigs and bedding</h3><p>Record batches and bedding checks as you go. It takes a minute and keeps your records tidy.</p></div>
-      <div class="step"><h3>Act on alerts</h3><p>Your dashboard highlights crowded pens, tired bedding and open health reports so nothing slips by.</p></div>
+      <div class="step"><h3>Log your pigs</h3><p>Record batches and health reports as you go. It takes a minute and keeps your records tidy.</p></div>
+      <div class="step"><h3>Act on alerts</h3><p>Your dashboard highlights crowded pens, open health reports and ASF cases near you so nothing slips by.</p></div>
     </div>
   </div>
 </section>

@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\BeddingLogController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HealthReportController;
 use App\Http\Controllers\PenController;
@@ -26,7 +25,6 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('pens', PenController::class);
     Route::resource('pigs', PigBatchController::class)->except('show');
-    Route::resource('bedding', BeddingLogController::class)->only(['index', 'create', 'store', 'destroy']);
     Route::resource('health', HealthReportController::class)->only(['index', 'create', 'store']);
     Route::get('/asf-map', [\App\Http\Controllers\AsfMapController::class, 'index'])->name('asf.map');
     Route::get('/asf-map/data', [\App\Http\Controllers\AsfMapController::class, 'data'])->name('asf.data');

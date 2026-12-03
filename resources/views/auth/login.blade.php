@@ -9,10 +9,10 @@
     </a>
     <div>
       <h2>Welcome back to cleaner, smarter hog farming.</h2>
-      <p>Pick up where you left off: check your pens, bedding and health reports in one place.</p>
+      <p>Pick up where you left off: check your pens, health reports and the ASF map in one place.</p>
       <ul class="ticks">
         <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Pen space checked against pig needs</li>
-        <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Bedding reminders before odor builds</li>
+        <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>See ASF cases around you on the map</li>
         <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Early health reporting with simple triage</li>
       </ul>
     </div>

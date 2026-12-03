@@ -18,11 +18,6 @@ class Pen extends Model
         return $this->hasMany(PigBatch::class);
     }
 
-    public function beddingLogs()
-    {
-        return $this->hasMany(BeddingLog::class);
-    }
-
     public function getAreaAttribute(): float
     {
         return round($this->length_m * $this->width_m, 2);
@@ -46,19 +41,5 @@ class Pen extends Model
         if ($count > $this->capacity) return 'overcrowded';
         if ($count / $cap > 0.85) return 'tight';
         return 'comfortable';
-    }
-
-    public function beddingAlert(): ?string
-    {
-        $last = $this->beddingLogs()->latest('logged_at')->latest('id')->first();
-        if (!$last) return 'No bedding log yet';
-        if ($last->moisture === 'wet') return 'Bedding is wet. Turn it or add dry rice hull.';
-
-        $work = $this->beddingLogs()->whereIn('action', ['turned', 'added', 'replaced'])
-            ->latest('logged_at')->first();
-        if (!$work) return 'Bedding has not been turned or topped up yet';
-
-        $days = (int) abs($work->logged_at->diffInDays(now()));
-        return $days >= 7 ? "Bedding not turned for {$days} days" : null;
     }
 }

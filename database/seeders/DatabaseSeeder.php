@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\BeddingLog;
 use App\Models\HealthReport;
 use App\Models\Pen;
 use App\Models\PigBatch;
@@ -29,7 +28,6 @@ class DatabaseSeeder extends Seeder
 
         $pen = Pen::create(['user_id' => $farmer->id, 'name' => 'Pen A', 'length_m' => 4, 'width_m' => 3, 'stage' => 'grower', 'space_per_pig' => 0.8]);
         PigBatch::create(['user_id' => $farmer->id, 'pen_id' => $pen->id, 'batch_name' => 'Batch 1', 'stage' => 'grower', 'head_count' => 8, 'avg_weight_kg' => 42, 'date_in' => now()->subDays(30), 'status' => 'active']);
-        BeddingLog::create(['user_id' => $farmer->id, 'pen_id' => $pen->id, 'logged_at' => now()->subDays(3), 'depth_cm' => 30, 'moisture' => 'good', 'temperature_c' => 34, 'action' => 'turned']);
         HealthReport::create(['user_id' => $farmer->id, 'pen_id' => $pen->id, 'reported_on' => now()->subDay(), 'barangay' => 'Sample Barangay', 'symptoms' => ['cough'], 'pigs_affected' => 1, 'pigs_dead' => 0, 'severity' => 'low', 'status' => 'open']);
     }
 }

@@ -5,12 +5,10 @@
   <div><h1>{{ $pen->name }} <span class="badge b-{{ $pen->fit_status }}" style="vertical-align:middle">{{ $pen->fit_status }}</span></h1>
     <p class="sub">{{ $pen->length_m + 0 }} × {{ $pen->width_m + 0 }} m, {{ ucfirst($pen->stage) }}, {{ $pen->space_per_pig + 0 }} m² per pig</p></div>
   <div>
-    <a class="btn ghost" href="{{ route('bedding.create', ['pen' => $pen->id]) }}">Log bedding</a>
     <a class="btn ghost" href="{{ route('pens.edit', $pen) }}">Edit pen</a>
   </div>
 </div>
 
-@if($alert)<div class="alert">@include('partials.icon', ['n' => 'alert'])<div>{{ $alert }}</div></div>@endif
 
 <div class="card">
   <div class="bar">
@@ -31,14 +29,6 @@
       <div class="row-item"><div><b>{{ $b->batch_name }}</b><br><small>{{ ucfirst($b->stage) }}{{ $b->avg_weight_kg ? ', avg ' . ($b->avg_weight_kg + 0) . ' kg' : '' }}</small></div><span class="badge b-comfortable">{{ $b->head_count }} pigs</span></div>
     @empty
       <p class="muted">No pigs assigned. <a href="{{ route('pigs.create') }}">Add a batch</a>.</p>
-    @endforelse
-  </div>
-  <div class="card">
-    <div class="card-head"><h2>Recent bedding logs</h2></div>
-    @forelse($logs as $l)
-      <div class="row-item"><div><b>{{ $l->logged_at->format('M d, Y') }}</b><br><small>{{ $l->depth_cm }} cm deep, {{ $l->moisture }} &middot; {{ ucfirst($l->action) }}</small></div><span class="badge {{ $l->moisture === 'wet' ? 'b-overcrowded' : 'b-comfortable' }}">{{ $l->moisture }}</span></div>
-    @empty
-      <p class="muted">No bedding logs yet.</p>
     @endforelse
   </div>
 </div>

@@ -25,7 +25,6 @@
   </div>
   <div class="acts">
     <a class="btn light" href="{{ route('pens.create') }}">@include('partials.icon', ['n' => 'plus'])New pen</a>
-    <a class="btn outline-light" href="{{ route('bedding.create') }}">Log bedding</a>
     <a class="btn outline-light" href="{{ route('health.create') }}">Report health</a>
   </div>
 </section>
@@ -55,7 +54,7 @@
   </div>
 
   <div class="card">
-    <div class="card-head"><div><h2>Needs attention</h2><p class="sub">Crowding, bedding and ASF alerts</p></div></div>
+    <div class="card-head"><div><h2>Needs attention</h2><p class="sub">Crowding and ASF alerts</p></div></div>
     @if($asfNearby > 0)
       <div class="alert bad">@include('partials.icon', ['n' => 'alert'])
         <div><b>ASF in your barangay</b><br><span style="font-size:12.5px">{{ $asfNearby }} open ASF {{ \Illuminate\Support\Str::plural('case', $asfNearby) }} reported by other farms. Limit visitors and pig movement.</span></div>

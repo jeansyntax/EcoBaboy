@@ -16,9 +16,6 @@ class DashboardController extends Controller
             if ($pen->fit_status === 'overcrowded') {
                 $alerts[] = ['pen' => $pen, 'text' => "Overcrowded: {$pen->pig_count} pigs, room for {$pen->capacity}", 'level' => 'bad'];
             }
-            if ($msg = $pen->beddingAlert()) {
-                $alerts[] = ['pen' => $pen, 'text' => $msg, 'level' => 'warn'];
-            }
         }
 
         $totalPigs = (int) $pens->sum('pig_count');

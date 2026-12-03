@@ -49,13 +49,10 @@ class PenController extends Controller
     {
         $this->own($pen);
         $pen->load('batches');
-        $logs = $pen->beddingLogs()->latest('logged_at')->take(5)->get();
 
         return view('pens.show', [
             'pen' => $pen,
-            'logs' => $logs,
             'standards' => SpaceStandard::map(),
-            'alert' => $pen->beddingAlert(),
         ]);
     }
 

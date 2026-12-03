@@ -26,7 +26,6 @@
       <div class="sec">Farm</div>
       <a href="{{ route('pens.index') }}" class="{{ request()->routeIs('pens.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'pens'])Pens</a>
       <a href="{{ route('pigs.index') }}" class="{{ request()->routeIs('pigs.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'pigs'])Pig batches</a>
-      <a href="{{ route('bedding.index') }}" class="{{ request()->routeIs('bedding.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'bedding'])Bedding log</a>
       <a href="{{ route('health.index') }}" class="{{ request()->routeIs('health.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'health'])Health reports</a>
       <a href="{{ route('asf.map') }}" class="{{ request()->routeIs('asf.*') ? 'on' : '' }}">@include('partials.icon', ['n' => 'map'])ASF map</a>
       <a href="{{ route('simulator') }}" class="{{ request()->routeIs('simulator') ? 'on' : '' }}">@include('partials.icon', ['n' => 'cube'])3D simulator</a>

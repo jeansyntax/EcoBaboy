@@ -9,10 +9,10 @@
     </a>
     <div>
       <h2>Set up your farm in a few minutes.</h2>
-      <p>Create your farmer account, add your first pen and start tracking pigs, bedding and health.</p>
+      <p>Create your farmer account, add your first pen and start tracking pigs, health and ASF.</p>
       <ul class="ticks">
         <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Plan pen space before you build</li>
-        <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Keep batch and bedding records tidy</li>
+        <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Keep batch and health records tidy</li>
         <li><span class="ck">@include('partials.icon', ['n' => 'check'])</span>Report health concerns to your barangay</li>
       </ul>
     </div>
